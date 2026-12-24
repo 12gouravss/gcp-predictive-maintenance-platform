@@ -1,8 +1,8 @@
 # Industrial Predictive Maintenance on Google Cloud
 
 A cloud data platform that turns machine sensor data into early warnings for maintenance teams.
-Built on Google Cloud as a group project for the course *Cloud Computing and Data Architectures*
-at SRH University Heidelberg (Group 9, December 2026).
+Built on Google Cloud for the course *Cloud Computing and Data Architectures*
+at SRH University Heidelberg (December 2026).
 
 **Live dashboard:** https://gcp-predictive-maintenance-platform-8njlzcvaaohugblz6jsgfp.streamlit.app/
 
@@ -63,15 +63,6 @@ drill-down and time filters. An integrity test confirmed that none of the 130,00
 | `infra/` | Exported configuration of Pub/Sub, Cloud Run, Cloud Scheduler and service accounts |
 | `demo/` | Self-contained copy of the dashboard on a warehouse snapshot (DuckDB + Parquet), for hosting without GCP |
 | `docs/` | Architecture diagram and screenshots |
-
-## Team
-
-| Member | Area |
-|---|---|
-| Pramod Kumar Shivanna | Cloud platform, PySpark processing, streaming path, partitioning |
-| Anuj Milind Kamble | Business analysis, analysis queries, generator and daily summary automation, architecture |
-| **Gourav Sathegala Somanna** | **Data warehouse (star schema, incremental MERGE loading), security (service accounts, OIDC, read-only dashboard identity) and data quality (synthetic-data integrity test, warehouse validation checks)** |
-| Akash Mamilla | Dashboard, cost monitoring, documentation |
 
 ## Dataset
 
