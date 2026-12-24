@@ -4,6 +4,8 @@ A cloud data platform that turns machine sensor data into early warnings for mai
 Built on Google Cloud as a group project for the course *Cloud Computing and Data Architectures*
 at SRH University Heidelberg (Group 9, December 2026).
 
+**Live dashboard:** https://gcp-predictive-maintenance-platform-8njlzcvaaohugblz6jsgfp.streamlit.app/
+
 **Result:** a rule-based risk level flags **10% of machining cycles, which contain 90% of all failures**
 (322 of 357), so maintenance can inspect a short daily list instead of every machine.
 
@@ -76,4 +78,3 @@ drill-down and time filters. An integrity test confirmed that none of the 130,00
 [AI4I 2020 Predictive Maintenance Dataset](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset),
 UCI Machine Learning Repository, licensed CC BY 4.0. The dataset itself is synthetic and models a real milling process.
 
-Live dashboard (may be offline): https://group9-ai4i-dashboard-980273275651.europe-west3.run.app
