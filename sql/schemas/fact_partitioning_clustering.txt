@@ -1,0 +1,11 @@
+  "clustering": {
+    "fields": [
+      "machine_id",
+      "product_type",
+      "risk_level",
+--
+  "timePartitioning": {
+    "field": "cycle_date",
+    "type": "DAY"
+  },
+  "type": "TABLE"

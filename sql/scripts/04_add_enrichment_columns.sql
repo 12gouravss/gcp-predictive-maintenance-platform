@@ -1,0 +1,5 @@
+ALTER TABLE ai4i_warehouse.fact_machine_cycle
+  ADD COLUMN IF NOT EXISTS cycle_ts   TIMESTAMP,
+  ADD COLUMN IF NOT EXISTS cycle_date DATE,
+  ADD COLUMN IF NOT EXISTS shift      STRING,
+  ADD COLUMN IF NOT EXISTS machine_id STRING

@@ -1,0 +1,187 @@
+[
+  {
+    "mode": "NULLABLE",
+    "name": "cycle_id",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "cycle_ts",
+    "type": "TIMESTAMP"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "cycle_date",
+    "type": "DATE"
+  },
+  {
+    "mode": "REQUIRED",
+    "name": "shift",
+    "type": "STRING"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "machine_id",
+    "type": "STRING"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "product_serial",
+    "type": "STRING"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "product_type",
+    "type": "STRING"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "failure_mode_code",
+    "type": "STRING"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "wear_band_id",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "air_temp_k",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "process_temp_k",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "air_temp_c",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "process_temp_c",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "temp_diff_k",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "rotational_speed_rpm",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "torque_nm",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "power_w",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "tool_wear_min",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "strain_minnm",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "strain_pct_of_limit",
+    "type": "FLOAT"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "machine_failure_raw",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "twf",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "hdf",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "pwf",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "osf",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "rnf",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "n_failure_modes",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "is_failure",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "label_issue",
+    "type": "STRING"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "heat_risk_flag",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "power_risk_flag",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "overstrain_risk_flag",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "tool_wear_risk_flag",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "statistical_outlier_flag",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "is_anomaly",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "risk_level",
+    "type": "STRING"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "loaded_at",
+    "type": "TIMESTAMP"
+  }
+]

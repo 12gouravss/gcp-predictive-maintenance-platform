@@ -1,0 +1,27 @@
+[
+  {
+    "mode": "NULLABLE",
+    "name": "wear_band_id",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "wear_band_label",
+    "type": "STRING"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "min_wear_min",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "max_wear_min",
+    "type": "INTEGER"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "maintenance_stage",
+    "type": "STRING"
+  }
+]

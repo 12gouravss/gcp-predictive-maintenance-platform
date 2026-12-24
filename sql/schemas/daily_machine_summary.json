@@ -1,0 +1,47 @@
+[
+  {
+    "mode": "REQUIRED",
+    "name": "summary_date",
+    "type": "DATE"
+  },
+  {
+    "name": "total_cycles",
+    "type": "INTEGER"
+  },
+  {
+    "name": "total_failures",
+    "type": "INTEGER"
+  },
+  {
+    "name": "failure_rate_pct",
+    "type": "FLOAT"
+  },
+  {
+    "name": "high_risk_cycles",
+    "type": "INTEGER"
+  },
+  {
+    "name": "anomalies",
+    "type": "INTEGER"
+  },
+  {
+    "name": "streamed_events_total",
+    "type": "INTEGER"
+  },
+  {
+    "name": "events_last_24h",
+    "type": "INTEGER"
+  },
+  {
+    "name": "failures_last_24h",
+    "type": "INTEGER"
+  },
+  {
+    "name": "high_risk_last_24h",
+    "type": "INTEGER"
+  },
+  {
+    "name": "computed_at",
+    "type": "TIMESTAMP"
+  }
+]

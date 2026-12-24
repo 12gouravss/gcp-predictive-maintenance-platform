@@ -1,0 +1,22 @@
+[
+  {
+    "mode": "NULLABLE",
+    "name": "product_type",
+    "type": "STRING"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "quality_level",
+    "type": "STRING"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "description",
+    "type": "STRING"
+  },
+  {
+    "mode": "NULLABLE",
+    "name": "overstrain_limit_minnm",
+    "type": "INTEGER"
+  }
+]

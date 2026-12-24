@@ -1,0 +1,158 @@
+[
+  {
+    "name": "cycle_id",
+    "type": "INTEGER"
+  },
+  {
+    "name": "product_serial",
+    "type": "STRING"
+  },
+  {
+    "name": "product_type",
+    "type": "STRING"
+  },
+  {
+    "name": "failure_mode_code",
+    "type": "STRING"
+  },
+  {
+    "name": "wear_band_id",
+    "type": "INTEGER"
+  },
+  {
+    "name": "air_temp_k",
+    "type": "FLOAT"
+  },
+  {
+    "name": "process_temp_k",
+    "type": "FLOAT"
+  },
+  {
+    "name": "air_temp_c",
+    "type": "FLOAT"
+  },
+  {
+    "name": "process_temp_c",
+    "type": "FLOAT"
+  },
+  {
+    "name": "temp_diff_k",
+    "type": "FLOAT"
+  },
+  {
+    "name": "rotational_speed_rpm",
+    "type": "INTEGER"
+  },
+  {
+    "name": "torque_nm",
+    "type": "FLOAT"
+  },
+  {
+    "name": "power_w",
+    "type": "FLOAT"
+  },
+  {
+    "name": "tool_wear_min",
+    "type": "INTEGER"
+  },
+  {
+    "name": "strain_minnm",
+    "type": "FLOAT"
+  },
+  {
+    "name": "strain_pct_of_limit",
+    "type": "FLOAT"
+  },
+  {
+    "name": "machine_failure_raw",
+    "type": "INTEGER"
+  },
+  {
+    "name": "twf",
+    "type": "INTEGER"
+  },
+  {
+    "name": "hdf",
+    "type": "INTEGER"
+  },
+  {
+    "name": "pwf",
+    "type": "INTEGER"
+  },
+  {
+    "name": "osf",
+    "type": "INTEGER"
+  },
+  {
+    "name": "rnf",
+    "type": "INTEGER"
+  },
+  {
+    "name": "n_failure_modes",
+    "type": "INTEGER"
+  },
+  {
+    "name": "is_failure",
+    "type": "INTEGER"
+  },
+  {
+    "name": "label_issue",
+    "type": "STRING"
+  },
+  {
+    "name": "heat_risk_flag",
+    "type": "INTEGER"
+  },
+  {
+    "name": "power_risk_flag",
+    "type": "INTEGER"
+  },
+  {
+    "name": "overstrain_risk_flag",
+    "type": "INTEGER"
+  },
+  {
+    "name": "tool_wear_risk_flag",
+    "type": "INTEGER"
+  },
+  {
+    "name": "statistical_outlier_flag",
+    "type": "INTEGER"
+  },
+  {
+    "name": "is_anomaly",
+    "type": "INTEGER"
+  },
+  {
+    "name": "risk_level",
+    "type": "STRING"
+  },
+  {
+    "name": "loaded_at",
+    "type": "TIMESTAMP"
+  },
+  {
+    "name": "event_id",
+    "type": "STRING"
+  },
+  {
+    "name": "event_ts",
+    "type": "TIMESTAMP"
+  },
+  {
+    "name": "cycle_ts",
+    "type": "TIMESTAMP"
+  },
+  {
+    "name": "cycle_date",
+    "type": "DATE"
+  },
+  {
+    "name": "shift",
+    "type": "STRING"
+  },
+  {
+    "name": "machine_id",
+    "type": "STRING"
+  }
+]
