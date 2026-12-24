@@ -59,6 +59,7 @@ drill-down and time filters. An integrity test confirmed that none of the 130,00
 | `sql/views/` | Analytical and dashboard views |
 | `sql/schemas/` | Table schemas exported from BigQuery |
 | `infra/` | Exported configuration of Pub/Sub, Cloud Run, Cloud Scheduler and service accounts |
+| `demo/` | Self-contained copy of the dashboard on a warehouse snapshot (DuckDB + Parquet), for hosting without GCP |
 | `docs/` | Architecture diagram and screenshots |
 
 ## Team
