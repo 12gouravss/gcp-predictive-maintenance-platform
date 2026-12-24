@@ -1,0 +1,27 @@
+---
+ackDeadlineSeconds: 10
+expirationPolicy:
+  ttl: 2678400s
+messageRetentionDuration: 604800s
+name: projects/group-9-industrial-maintenance/subscriptions/group9-ai4i-events-dlq-sub
+pushConfig: {}
+state: ACTIVE
+topic: projects/group-9-industrial-maintenance/topics/group9-ai4i-events-dlq
+---
+ackDeadlineSeconds: 60
+deadLetterPolicy:
+  deadLetterTopic: projects/group-9-industrial-maintenance/topics/group9-ai4i-events-dlq
+  maxDeliveryAttempts: 5
+expirationPolicy:
+  ttl: 2678400s
+messageRetentionDuration: 604800s
+name: projects/group-9-industrial-maintenance/subscriptions/group9-ai4i-events-push-sub
+pushConfig:
+  attributes:
+    x-goog-version: v1
+  oidcToken:
+    audience: https://group9-ai4i-consumer-putdmyqhnq-ey.a.run.app
+    serviceAccountEmail: group9-ai4i-invoker-sa@group-9-industrial-maintenance.iam.gserviceaccount.com
+  pushEndpoint: https://group9-ai4i-consumer-putdmyqhnq-ey.a.run.app/events
+state: ACTIVE
+topic: projects/group-9-industrial-maintenance/topics/group9-ai4i-events-topic
