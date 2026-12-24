@@ -1,4 +1,4 @@
-"""Data layer for the Group 9 dashboard.
+"""Data layer for the dashboard.
 
 Every chart is built from ONE whitelisted query builder:
   * users pick metrics / dimensions from fixed lists (no free SQL -> no SQL injection)

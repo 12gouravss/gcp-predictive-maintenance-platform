@@ -6,3 +6,6 @@ gatherUsageStats = false
 
 [server]
 headless = true
+
+[runner]
+magicEnabled = false

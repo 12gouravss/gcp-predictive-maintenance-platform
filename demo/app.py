@@ -1,21 +1,8 @@
+"""Predictive maintenance dashboard, standalone demo on a warehouse snapshot (DuckDB + Parquet)."""
 import os, pathlib
 os.environ.setdefault("DASHBOARD_BACKEND", "duckdb")
 os.environ.setdefault("DATA_DIR", str(pathlib.Path(__file__).resolve().parent / "data"))
 
-"""Group 9 - Industrial Predictive Maintenance dashboard (final project, requirements 10-14).
-
-Streamlit on Cloud Run, reading LIVE from BigQuery view ai4i_warehouse.v_cycle_enriched.
-Nothing is hardcoded: every number and chart is a query on the warehouse (cached 60 s).
-
-Pages
-  Overview    KPI tiles vs previous period, health gauge, trend, shift x weekday heatmap, failure modes
-  Explore     user picks metric, dimension, split, filters, time range and chart type -> dynamic SQL
-  Drill-down  plant -> production line -> machine -> individual cycles (click a bar to go deeper)
-  Compare     two machines / lines / product qualities / time periods side by side
-  Live        newest streamed events, auto-refresh every 30 s
-
-Local test (no cloud):  cd dashboard && DASHBOARD_BACKEND=duckdb DATA_DIR=../output/curated streamlit run app.py
-"""
 from datetime import date, datetime, timedelta, timezone
 
 import pandas as pd
@@ -26,7 +13,7 @@ import streamlit as st
 import data as D
 import theme as T
 
-st.set_page_config(page_title="Group 9 · Predictive Maintenance", page_icon="⚙️", layout="wide")
+st.set_page_config(page_title="Predictive Maintenance Dashboard", page_icon="⚙️", layout="wide")
 st.markdown(T.CSS, unsafe_allow_html=True)
 BERLIN = "Europe/Berlin"
 CACHE_TTL = 60
@@ -95,7 +82,7 @@ live_n = int(q(f"SELECT COUNT(*) AS n FROM {D.VIEW} WHERE source = 'STREAM' AND 
 
 h1, h2, h3 = st.columns([2.2, 5, 2.2], vertical_alignment="center")
 with h1:
-    st.markdown('<div class="cb-brand"><div class="cb-logo">G9</div><div><b>Group 9 Plant</b>'
+    st.markdown('<div class="cb-brand"><div class="cb-logo">PM</div><div><b>Predictive Maintenance</b>'
                 '<span>50 machines · 5 lines · 2 halls</span></div></div>', unsafe_allow_html=True)
 with h2:
     page = st.segmented_control("Page", ["Overview", "Explore", "Drill-down", "Compare", "Live"],
@@ -337,7 +324,7 @@ def page_explore():
         d1, d2 = st.columns([4, 1])
         with d1:
             show_sql(sql, params)
-        d2.download_button("Export CSV", df.to_csv(index=False).encode(), "group9_explore.csv", "text/csv",
+        d2.download_button("Export CSV", df.to_csv(index=False).encode(), "explore.csv", "text/csv",
                            width="stretch")
 
 
@@ -563,4 +550,4 @@ _src = ('Snapshot of the BigQuery warehouse (DuckDB on curated Parquet; Live pag
         if D.BACKEND == "duckdb" else 'Live data from BigQuery <code>ai4i_warehouse.v_cycle_enriched</code>')
 st.markdown(f'<div class="cb-foot">{_src} · '
             f'cached {CACHE_TTL} s · rendered {datetime.now(timezone.utc).astimezone():%H:%M:%S} · '
-            f'Group 9 · SRH Cloud Computing &amp; Data Architecture</div>', unsafe_allow_html=True)
+            f'SRH Cloud Computing &amp; Data Architecture</div>', unsafe_allow_html=True)
