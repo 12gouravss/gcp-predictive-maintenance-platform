@@ -2,14 +2,14 @@
 
 [![Tests](https://github.com/12gouravss/gcp-predictive-maintenance-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/12gouravss/gcp-predictive-maintenance-platform/actions/workflows/ci.yml)
 
-A cloud data platform that turns machine sensor data into early warnings for maintenance teams.
+This platform takes the sensor data of machines and warns the maintenance team before something breaks.
 Built on Google Cloud for the course *Cloud Computing and Data Architectures*
 at SRH University Heidelberg (December 2026).
 
 **Live dashboard:** https://gcp-predictive-maintenance-platform-8njlzcvaaohugblz6jsgfp.streamlit.app/
 
-**Result:** a rule-based risk level flags **10% of machining cycles, which contain 90% of all failures**
-(322 of 357), so maintenance can inspect a short daily list instead of every machine.
+**Result:** the risk level marks **10% of the machining cycles, and 90% of all failures are in there**
+(322 of 357). So maintenance can go through a short list every day and does not have to check every machine.
 
 ## Architecture
 
