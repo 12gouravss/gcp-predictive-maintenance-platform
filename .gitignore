@@ -11,3 +11,4 @@ screenshots/0[1-3]*
 *.tfstate*
 *.tfvars
 .pytest_cache/
+orchestration/data/

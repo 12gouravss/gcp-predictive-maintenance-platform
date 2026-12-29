@@ -52,6 +52,32 @@ needed columns, results are cached for 60 s and each query is capped at 2 GB bil
 Machine, line, shift and time values are synthetic (the source data has none) and exist only to enable
 drill-down and time filters. An integrity test confirmed that none of the 130,000 original values changed.
 
+## Batch path with Airflow
+
+`orchestration/` runs the batch path as one Airflow DAG:
+
+```
+check_source → clean → enrich → load_staging → check_staging → merge → check_warehouse
+```
+
+- **Bad data stops before the fact table.** New rows go to the staging table first. Seven checks run there, for example that every
+  cycle is there once and that the readings are possible. Only then the `MERGE` runs, and three more checks follow.
+- **The same files, two places.** With `BATCH_TARGET=gcp` the steps use Dataproc Serverless, Cloud Storage and BigQuery. With `local`
+  they use Spark and DuckDB on one computer. The Spark jobs, the `MERGE` and the checks are the same.
+- **Failed steps are repeated twice, failed checks are not,** because wrong data stays wrong.
+
+```bash
+pip install -r orchestration/requirements.txt        # needs Python 3.12 and Java 17 or 21
+python orchestration/sample.py orchestration/data    # a raw file and a warehouse with 9,000 of the 10,000 cycles
+export AIRFLOW__CORE__DAGS_FOLDER=$PWD/orchestration/dags
+airflow standalone                                   # then start the DAG "machine_batch" at http://localhost:8080
+```
+
+The test runs the whole DAG locally: the 1,000 missing cycles arrive, all 10,000 rows are equal to the real warehouse in every value
+(except the loading time), a second run changes nothing, and the live row stays as it was. A missing column, half a file or a wrong
+temperature unit stop the run, and the fact table stays the same.
+The DAG was written later, and I have not run its cloud version yet. The first version was started by hand with `gcloud`.
+
 ## Tests
 
 ```bash
@@ -97,6 +123,7 @@ One difference: here the consumer has its own account, while the first version u
 | `sql/scripts/` | Warehouse DDL, backfill, incremental `MERGE`, partitioning, daily summary |
 | `sql/views/` | Analytical and dashboard views |
 | `sql/schemas/` | Table schemas exported from BigQuery |
+| `orchestration/` | Airflow DAG for the batch path, with a local version and tests |
 | `terraform/` | The same platform as code, with a test |
 | `tests/` | Tests for the rules, the service and the SQL |
 | `infra/` | Exported configuration of Pub/Sub, Cloud Run, Cloud Scheduler and service accounts |
