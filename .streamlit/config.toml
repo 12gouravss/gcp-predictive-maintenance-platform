@@ -9,3 +9,6 @@ headless = true
 
 [runner]
 magicEnabled = false
+
+[theme]
+base = "light"
