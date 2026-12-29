@@ -1,0 +1,5 @@
+pytest
+pyarrow>=17
+duckdb==2.0.1
+sqlglot
+-r consumer/requirements.txt

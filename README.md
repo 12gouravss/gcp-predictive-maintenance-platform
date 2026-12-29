@@ -1,5 +1,7 @@
 # Industrial Predictive Maintenance on Google Cloud
 
+[![Tests](https://github.com/12gouravss/gcp-predictive-maintenance-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/12gouravss/gcp-predictive-maintenance-platform/actions/workflows/ci.yml)
+
 A cloud data platform that turns machine sensor data into early warnings for maintenance teams.
 Built on Google Cloud for the course *Cloud Computing and Data Architectures*
 at SRH University Heidelberg (December 2026).
@@ -50,6 +52,41 @@ needed columns, results are cached for 60 s and each query is capped at 2 GB bil
 Machine, line, shift and time values are synthetic (the source data has none) and exist only to enable
 drill-down and time filters. An integrity test confirmed that none of the 130,000 original values changed.
 
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+They run on every push, without a cloud account:
+
+- **Batch and live data are judged the same way.** The rules exist twice, once in Spark and once in Python. All 10,000 batch
+  rows go through the Python version, and every value must be equal to what Spark wrote.
+- **The `MERGE` is safe.** The real SQL files run on a saved copy of the warehouse in DuckDB. Running the load twice changes
+  nothing, a corrected row is updated, a new one is added, and live rows are never touched.
+- **Bad events are refused.** Eight kinds of broken events must return an error, so Pub/Sub sends them to the dead-letter topic.
+  The same event twice gives one row.
+- **The main result still holds:** 322 of 357 failures are in the high-risk 10%.
+
+DuckDB is not BigQuery, so partition costs and access rights are not tested here.
+
+## Infrastructure as code
+
+`terraform/` describes the whole platform: buckets, tables, views, topics, services, schedules and access rights.
+Every service has its own account with only the rights it needs, and the schedules start paused.
+
+```bash
+cd terraform
+terraform init
+terraform test       # checks everything against a pretend Google Cloud, free
+terraform plan -var project=YOUR_PROJECT -var consumer_image=... -var dashboard_image=...
+```
+
+The platform was first set up with `gcloud`. The Terraform files were written afterwards from the exported settings in `infra/`.
+They pass `terraform validate` and `terraform test`, but have not been applied to a real project yet.
+One difference: here the consumer has its own account, while the first version used the default one.
+
 ## Repository structure
 
 | Folder | Contents |
@@ -60,6 +97,8 @@ drill-down and time filters. An integrity test confirmed that none of the 130,00
 | `sql/scripts/` | Warehouse DDL, backfill, incremental `MERGE`, partitioning, daily summary |
 | `sql/views/` | Analytical and dashboard views |
 | `sql/schemas/` | Table schemas exported from BigQuery |
+| `terraform/` | The same platform as code, with a test |
+| `tests/` | Tests for the rules, the service and the SQL |
 | `infra/` | Exported configuration of Pub/Sub, Cloud Run, Cloud Scheduler and service accounts |
 | `demo/` | Self-contained copy of the dashboard on a warehouse snapshot (DuckDB + Parquet), for hosting without GCP |
 | `docs/` | Architecture diagram and screenshots |

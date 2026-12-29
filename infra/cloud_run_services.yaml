@@ -16,8 +16,6 @@ metadata:
     run.googleapis.com/maxScale: '20'
     run.googleapis.com/operation-id: 911c367a-e311-476b-9b58-5f198819c908
     run.googleapis.com/urls: '["https://group9-ai4i-consumer-980273275651.europe-west3.run.app","https://group9-ai4i-consumer-putdmyqhnq-ey.a.run.app"]'
-    serving.knative.dev/creator: pramodkumar.shivanna@srh-heidelberg.org
-    serving.knative.dev/lastModifier: pramodkumar.shivanna@srh-heidelberg.org
   creationTimestamp: '2026-12-04T17:16:25.535013Z'
   generation: 2
   labels:
@@ -101,8 +99,6 @@ metadata:
     run.googleapis.com/maxScale: '20'
     run.googleapis.com/operation-id: c7a7e09e-8f43-45aa-99fb-5c53caa3e581
     run.googleapis.com/urls: '["https://group9-ai4i-dashboard-980273275651.europe-west3.run.app","https://group9-ai4i-dashboard-putdmyqhnq-ey.a.run.app"]'
-    serving.knative.dev/creator: pramodkumar.shivanna@srh-heidelberg.org
-    serving.knative.dev/lastModifier: pramodkumar.shivanna@srh-heidelberg.org
   creationTimestamp: '2026-12-06T21:31:29.628933Z'
   generation: 5
   labels:
